@@ -55,3 +55,67 @@
     width: 100%;
   }
 }
+
+/* Fichas individuales de pasajeros */
+
+.ficha-pasajero {
+  background-color: #f8f9fb;
+  border: 1px solid #e3e7ee;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.ficha-pasajero h5 {
+  color: #12254a;
+  font-size: 17px;
+}
+
+.ficha-pasajero p {
+  font-size: 14px;
+}
+
+/* Botones del historial y acciones */
+
+.btn-ficha {
+  display: block;
+  width: 100%;
+  background-color: white;
+  border: 1px solid #e1e5eb;
+  border-radius: 5px;
+  padding: 5px 10px;
+  color: #12254a;
+  font-size: 13px;
+  text-align: left;
+}
+
+.btn-ficha:hover {
+  background-color: #edf1f8;
+  border-color: #ccd5e4;
+}
+
+.btn-ficha:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 576px) {
+  .ficha-pasajero {
+    padding: 15px;
+  }
+}
+
+/* Botones deshabilitados de las fichas */
+
+.ficha-pasajero .btn-ficha:disabled {
+  background-color: #ffffff;
+  border: 1px solid #e1e5eb;
+  color: #12254a;
+  opacity: 1;
+}
+
+.ficha-pasajero .btn-ficha.text-danger:disabled {
+  color: #dc3545;
+  border-color: #e1e5eb;
+}

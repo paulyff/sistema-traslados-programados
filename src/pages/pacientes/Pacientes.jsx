@@ -6,12 +6,18 @@ const Pacientes = () => {
   const [busqueda, setBusqueda] = useState("");
   const [filtro, setFiltro] = useState("activos");
   // Pacientes de prueba
+
   const pacientes = [
     {
       dni: "12345678",
       nombre: "María López",
       direccion: "San Miguel de Tucumán",
       telefono: "3811234567",
+      obra_social: "OSDE",
+      institucion: "Centro de Rehabilitación Norte",
+      viajes: 46,
+      asistencia: "97%",
+      presupuestos: 0,
       activo: true,
     },
     {
@@ -19,6 +25,11 @@ const Pacientes = () => {
       nombre: "Juan Pérez",
       direccion: "Banda del Río Salí",
       telefono: "3817654321",
+      obra_social: "Subsidio de Salud",
+      institucion: "Hospital Central",
+      viajes: 42,
+      asistencia: "100%",
+      presupuestos: 0,
       activo: false,
     },
   ];
@@ -197,39 +208,95 @@ const Pacientes = () => {
                 : "en total"}
           </p>
 
-          {/* Tabla */}
-          <div className="table-responsive">
-            <table className="table table-striped">
-              <thead>
-                <tr>
-                  <th>DNI</th>
-                  <th>Nombre y apellido</th>
-                  <th>Dirección</th>
-                  <th>Teléfono</th>
-                  <th>Acciones</th>
-                </tr>
-              </thead>
+          {/* Fichas de pasajeros */}
+          <div>
+            {pacientesFiltrados.map((paciente) => (
+              <div className="ficha-pasajero mb-3" key={paciente.dni}>
+                <div className="row g-3">
+                  {/* Datos del pasajero */}
+                  <div className="col-12 col-lg-6">
+                    <h5 className="mb-1">{paciente.nombre}</h5>
+                    <p className="text-muted small mb-3">DNI: {paciente.dni}</p>
 
-              <tbody>
-                {pacientesFiltrados.map((paciente) => (
-                  <tr key={paciente.dni}>
-                    <td>{paciente.dni}</td>
-                    <td>{paciente.nombre}</td>
-                    <td>{paciente.direccion}</td>
-                    <td>{paciente.telefono}</td>
-                    <td>
-                      <Link
-                        to={`/pacientes/editar/${paciente.dni}`}
-                        className="btn btn-warning btn-sm"
-                      >
-                        <i className="fa fa-pencil me-2"></i>
-                        Editar
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    <div className="row g-3">
+                      <div className="col-6">
+                        <small className="text-muted">Teléfono</small>
+                        <p className="mb-0">{paciente.telefono}</p>
+                      </div>
+
+                      <div className="col-6">
+                        <small className="text-muted">Obra Social</small>
+                        <p className="mb-0">{paciente.obra_social}</p>
+                      </div>
+
+                      <div className="col-12">
+                        <small className="text-muted">Institución</small>
+                        <p className="mb-0">{paciente.institucion}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Historial */}
+                  <div className="col-12 col-md-6 col-lg-3">
+                    <p className="text-muted small mb-2">Historial</p>
+
+                    <button
+                      type="button"
+                      className="btn btn-ficha mb-2"
+                      disabled
+                    >
+                      <i className="fa fa-history me-2"></i>
+                      Viajes ({paciente.viajes})
+                    </button>
+
+                    <button
+                      type="button"
+                      className="btn btn-ficha mb-2"
+                      disabled
+                    >
+                      <i className="fa fa-file-text-o me-2"></i>
+                      Asistencias ({paciente.asistencia})
+                    </button>
+
+                    <button type="button" className="btn btn-ficha" disabled>
+                      <i className="fa fa-dollar me-2"></i>
+                      Presupuestos ({paciente.presupuestos})
+                    </button>
+                  </div>
+
+                  {/* Acciones */}
+                  <div className="col-12 col-md-6 col-lg-3">
+                    <p className="text-muted small mb-2">Acciones</p>
+
+                    <button
+                      type="button"
+                      className="btn btn-ficha mb-2"
+                      disabled
+                    >
+                      <i className="fa fa-eye me-2"></i>
+                      Ver ficha
+                    </button>
+
+                    <Link
+                      to={`/pacientes/editar/${paciente.dni}`}
+                      className="btn btn-ficha mb-2"
+                    >
+                      <i className="fa fa-pencil me-2"></i>
+                      Editar
+                    </Link>
+
+                    <button
+                      type="button"
+                      className="btn btn-ficha text-danger"
+                      disabled
+                    >
+                      <i className="fa fa-user-times me-2"></i>
+                      {paciente.activo ? "Desactivar" : "Activar"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
