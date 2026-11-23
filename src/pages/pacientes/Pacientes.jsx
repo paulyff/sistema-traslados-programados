@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import "../../styles/pacientes/pacientesStyle.css";
 
 const Pacientes = () => {
   // Pacientes de prueba
@@ -8,66 +9,143 @@ const Pacientes = () => {
       nombre: "María López",
       direccion: "San Miguel de Tucumán",
       telefono: "3811234567",
+      activo: true,
     },
     {
       dni: "34567890",
       nombre: "Juan Pérez",
       direccion: "Banda del Río Salí",
       telefono: "3817654321",
+      activo: false,
     },
   ];
 
+  // Contadores de pacientes
+  const totalPacientes = pacientes.length;
+  const pacientesActivos = pacientes.filter((p) => p.activo).length;
+  const pacientesInactivos = pacientes.filter((p) => !p.activo).length;
+
   return (
     <div>
-      <h1 className="titulo-pagina">Pacientes</h1>
-      <p className="text-muted">Gestión de pacientes registrados</p>
+      {/* Encabezado */}
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+          <h1 className="titulo-pagina mb-1">Gestión de Pasajeros</h1>
+          <p className="text-muted mb-0">
+            Administración y consulta de pasajeros registrados
+          </p>
+        </div>
 
-      <div className="d-flex justify-content-between mb-3">
-        <input
-          type="text"
-          className="form-control w-50"
-          placeholder="Buscar por DNI o nombre..."
-        />
-
-        <Link to="/pacientes/nuevo" className="btn btn-primary">
-          <i className="fa-solid fa-plus me-2"></i>
-          Nuevo Paciente
+        <Link to="/pacientes/nuevo" className="btn btn-pasajeros">
+          <i className="fa fa-plus me-2"></i>
+          Nuevo Pasajero
         </Link>
       </div>
 
-      <div className="card">
-        <div className="card-body">
-          <table className="table table-striped">
-            <thead>
-              <tr>
-                <th>DNI</th>
-                <th>Nombre y apellido</th>
-                <th>Dirección</th>
-                <th>Teléfono</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
+      {/* Tarjetas de estadísticas */}
+      <div className="row g-3 mb-4">
+        {/* Total de pasajeros */}
+        <div className="col-12 col-md-4">
+          <div className="card h-100 border-0 shadow-sm">
+            <div className="card-body d-flex align-items-center gap-3">
+              <div className="icono-pasajeros azul">
+                <i className="fa fa-users"></i>
+              </div>
 
-            <tbody>
-              {pacientes.map((paciente) => (
-                <tr key={paciente.dni}>
-                  <td>{paciente.dni}</td>
-                  <td>{paciente.nombre}</td>
-                  <td>{paciente.direccion}</td>
-                  <td>{paciente.telefono}</td>
-                  <td>
-                    <Link
-                      to={`/pacientes/editar/${paciente.dni}`}
-                      className="btn btn-warning btn-sm"
-                    >
-                      <i className="fa-solid fa-pen me-2"></i>
-                      Editar
-                    </Link>
-                  </td>
+              <div>
+                <h4 className="mb-0">{totalPacientes}</h4>
+                <p className="mb-0">Pasajeros registrados</p>
+                <small className="text-muted">Activos e inactivos</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Pasajeros activos */}
+        <div className="col-12 col-md-4">
+          <div className="card h-100 border-0 shadow-sm">
+            <div className="card-body d-flex align-items-center gap-3">
+              <div className="icono-pasajeros verde">
+                <i className="fa fa-user-plus"></i>
+              </div>
+
+              <div>
+                <h4 className="mb-0">{pacientesActivos}</h4>
+                <p className="mb-0">Pasajeros activos</p>
+                <small className="text-muted">
+                  Disponibles para programar viajes
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Pasajeros inactivos */}
+        <div className="col-12 col-md-4">
+          <div className="card h-100 border-0 shadow-sm">
+            <div className="card-body d-flex align-items-center gap-3">
+              <div className="icono-pasajeros naranja">
+                <i className="fa fa-user-times"></i>
+              </div>
+
+              <div>
+                <h4 className="mb-0">{pacientesInactivos}</h4>
+                <p className="mb-0">Pasajeros inactivos</p>
+                <small className="text-muted">Con historial conservado</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Listado de pasajeros */}
+      <div className="card border-0 shadow-sm">
+        <div className="card-body">
+          <h5 className="mb-3">Listado de Pasajeros</h5>
+
+          {/* Buscador */}
+          <div className="mb-3">
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Buscar por DNI o nombre..."
+            />
+          </div>
+
+          {/* Tabla */}
+          <div className="table-responsive">
+            <table className="table table-striped">
+              <thead>
+                <tr>
+                  <th>DNI</th>
+                  <th>Nombre y apellido</th>
+                  <th>Dirección</th>
+                  <th>Teléfono</th>
+                  <th>Acciones</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+
+              <tbody>
+                {pacientes.map((paciente) => (
+                  <tr key={paciente.dni}>
+                    <td>{paciente.dni}</td>
+                    <td>{paciente.nombre}</td>
+                    <td>{paciente.direccion}</td>
+                    <td>{paciente.telefono}</td>
+                    <td>
+                      <Link
+                        to={`/pacientes/editar/${paciente.dni}`}
+                        className="btn btn-warning btn-sm"
+                      >
+                        <i className="fa fa-pencil me-2"></i>
+                        Editar
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>

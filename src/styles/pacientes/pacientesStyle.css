@@ -1,0 +1,32 @@
+/* Botón principal */
+.btn-pasajeros {
+  background-color: #203a91;
+  color: white;
+  border: none;
+}
+
+.btn-pasajeros:hover {
+  background-color: #172e75;
+  color: white;
+}
+
+/* Iconos de estadísticas */
+.icono-pasajeros {
+  color: white;
+  padding: 16px;
+  border-radius: 8px;
+  min-width: 50px;
+  text-align: center;
+}
+
+.icono-pasajeros.azul {
+  background-color: #203a91;
+}
+
+.icono-pasajeros.verde {
+  background-color: #00c853;
+}
+
+.icono-pasajeros.naranja {
+  background-color: #ff6a00;
+}
