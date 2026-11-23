@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import "../../styles/pacientes/pacientesStyle.css";
 
 const Pacientes = () => {
+  const [busqueda, setBusqueda] = useState("");
   // Pacientes de prueba
   const pacientes = [
     {
@@ -104,13 +106,28 @@ const Pacientes = () => {
           <h5 className="mb-3">Listado de Pasajeros</h5>
 
           {/* Buscador */}
-          <div className="mb-3">
-            <input
-              type="text"
-              className="form-control"
-              placeholder="Buscar por DNI o nombre..."
-            />
+
+          <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <div className="buscador-pasajeros">
+              <i className="fa fa-search text-muted"></i>
+
+              <input
+                type="text"
+                className="form-control"
+                placeholder="Buscar por DNI o nombre"
+                value={busqueda}
+                onChange={(e) => setBusqueda(e.target.value)}
+              />
+            </div>
+
+            <button type="button" className="btn btn-pasajeros">
+              Buscar
+            </button>
           </div>
+
+          <small className="text-muted d-block mb-3">
+            Ingrese un DNI (solo números) o parte del nombre o apellido.
+          </small>
 
           {/* Tabla */}
           <div className="table-responsive">

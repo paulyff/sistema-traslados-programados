@@ -30,3 +30,28 @@
 .icono-pasajeros.naranja {
   background-color: #ff6a00;
 }
+
+/* Buscador de pasajeros */
+
+.buscador-pasajeros {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 330px;
+  max-width: 100%;
+  background-color: #f1f3f6;
+  border-radius: 6px;
+  padding: 0 12px;
+}
+
+.buscador-pasajeros .form-control {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 576px) {
+  .buscador-pasajeros {
+    width: 100%;
+  }
+}
