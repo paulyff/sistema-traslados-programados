@@ -267,15 +267,13 @@ const Pacientes = () => {
                   {/* Acciones */}
                   <div className="col-12 col-md-6 col-lg-3">
                     <p className="text-muted small mb-2">Acciones</p>
-
-                    <button
-                      type="button"
+                    <Link
+                      to={`/pacientes/ficha/${paciente.dni}`}
                       className="btn btn-ficha mb-2"
-                      disabled
                     >
                       <i className="fa fa-eye me-2"></i>
                       Ver ficha
-                    </button>
+                    </Link>
 
                     <Link
                       to={`/pacientes/editar/${paciente.dni}`}
