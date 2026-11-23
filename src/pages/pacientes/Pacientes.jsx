@@ -4,6 +4,7 @@ import "../../styles/pacientes/pacientesStyle.css";
 
 const Pacientes = () => {
   const [busqueda, setBusqueda] = useState("");
+  const [filtro, setFiltro] = useState("activos");
   // Pacientes de prueba
   const pacientes = [
     {
@@ -26,6 +27,19 @@ const Pacientes = () => {
   const totalPacientes = pacientes.length;
   const pacientesActivos = pacientes.filter((p) => p.activo).length;
   const pacientesInactivos = pacientes.filter((p) => !p.activo).length;
+  // Filtrar pasajeros por estado y búsqueda
+  const pacientesFiltrados = pacientes.filter((paciente) => {
+    const coincideEstado =
+      filtro === "todos" ||
+      (filtro === "activos" && paciente.activo) ||
+      (filtro === "inactivos" && !paciente.activo);
+
+    const coincideBusqueda =
+      paciente.dni.includes(busqueda) ||
+      paciente.nombre.toLowerCase().includes(busqueda.toLowerCase());
+
+    return coincideEstado && coincideBusqueda;
+  });
 
   return (
     <div>
@@ -105,29 +119,83 @@ const Pacientes = () => {
         <div className="card-body">
           <h5 className="mb-3">Listado de Pasajeros</h5>
 
-          {/* Buscador */}
+          {/* Buscador y filtros */}
+          <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            {/* Buscador */}
+            <div className="d-flex flex-wrap align-items-center gap-2">
+              <div className="buscador-pasajeros">
+                <i className="fa fa-search text-muted"></i>
 
-          <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
-            <div className="buscador-pasajeros">
-              <i className="fa fa-search text-muted"></i>
+                <input
+                  type="text"
+                  className="form-control"
+                  placeholder="Buscar por DNI o nombre"
+                  value={busqueda}
+                  onChange={(e) => setBusqueda(e.target.value)}
+                />
+              </div>
 
-              <input
-                type="text"
-                className="form-control"
-                placeholder="Buscar por DNI o nombre"
-                value={busqueda}
-                onChange={(e) => setBusqueda(e.target.value)}
-              />
+              <button type="button" className="btn btn-pasajeros">
+                Buscar
+              </button>
             </div>
 
-            <button type="button" className="btn btn-pasajeros">
-              Buscar
-            </button>
+            {/* Filtros de pasajeros */}
+            <div className="d-flex flex-wrap gap-2">
+              <button
+                type="button"
+                className={`btn ${
+                  filtro === "activos"
+                    ? "btn-pasajeros"
+                    : "btn-outline-secondary"
+                }`}
+                onClick={() => setFiltro("activos")}
+              >
+                Activos ({pacientesActivos})
+              </button>
+
+              <button
+                type="button"
+                className={`btn ${
+                  filtro === "inactivos"
+                    ? "btn-pasajeros"
+                    : "btn-outline-secondary"
+                }`}
+                onClick={() => setFiltro("inactivos")}
+              >
+                Inactivos ({pacientesInactivos})
+              </button>
+
+              <button
+                type="button"
+                className={`btn ${
+                  filtro === "todos" ? "btn-pasajeros" : "btn-outline-secondary"
+                }`}
+                onClick={() => setFiltro("todos")}
+              >
+                Todos ({totalPacientes})
+              </button>
+            </div>
           </div>
 
+          {/* Texto informativo */}
           <small className="text-muted d-block mb-3">
             Ingrese un DNI (solo números) o parte del nombre o apellido.
           </small>
+
+          <p className="text-muted small mb-3" translate="no">
+            Mostrando {pacientesFiltrados.length}{" "}
+            {pacientesFiltrados.length === 1 ? "pasajero" : "pasajeros"}{" "}
+            {filtro === "activos"
+              ? pacientesFiltrados.length === 1
+                ? "activo"
+                : "activos"
+              : filtro === "inactivos"
+                ? pacientesFiltrados.length === 1
+                  ? "inactivo"
+                  : "inactivos"
+                : "en total"}
+          </p>
 
           {/* Tabla */}
           <div className="table-responsive">
@@ -143,7 +211,7 @@ const Pacientes = () => {
               </thead>
 
               <tbody>
-                {pacientes.map((paciente) => (
+                {pacientesFiltrados.map((paciente) => (
                   <tr key={paciente.dni}>
                     <td>{paciente.dni}</td>
                     <td>{paciente.nombre}</td>
